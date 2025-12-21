@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday CHETANA AASHRITA ♡</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --wine: #722f37;
+            --wine-deep: #4a1620;
+            --gold: #d4af37;
+            --gold-glow: #ffd700;
+            --pink: #ff69b4;
+            --dark-glass: rgba(30, 10, 15, 0.5);
+            --light-glass: rgba(255, 255, 255, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            background: linear-gradient(-45deg, #4a1620, #722f37, #9f4a5b, #5e1e28);
+            background-size: 400% 400%;
+            animation: gradient 20s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: fall linear forwards;
+            user-select: none;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        .glass-card {
+            background: var(--dark-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--light-glass);
+            border-radius: 28px;
+            padding: 40px;
+            box-shadow: 0 12px 50px rgba(0,0,0,0.6);
+            margin: 30px auto;
+            max-width: 1000px;
+            transition: all 0.4s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
+        }
+
+        h1, h2, h3 {
+            color: var(--gold);
+            text-shadow: 0 0 20px var(--gold-glow);
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+
+        .gold-btn {
+            background: linear-gradient(45deg, #8b3a42, var(--gold));
+            color: white;
+            border: none;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.5s;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+            font-size: 1.2rem;
+        }
+
+        .gold-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px var(--gold-glow);
+        }
+
+        section {
+            display: none;
+            padding: 40px 20px;
+            animation: fadeIn 1s ease;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        nav {
+            text-align: center;
+            margin: 40px 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        nav button {
+            padding: 14px 24px;
+            background: var(--dark-glass);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.4s;
+            min-width: 150px;
+            font-size: 1rem;
+        }
+
+        nav button.active {
+            background: var(--gold);
+            color: #4a1620;
+            font-weight: bold;
+            transform: scale(1.05);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 16px;
+            margin: 15px 0;
+            border-radius: 14px;
+            border: none;
+            background: rgba(255,255,255,0.12);
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        #music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: var(--dark-glass);
+            padding: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(0,0,0,0.7);
+            font-size: 1.8rem;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 998;
+        }
+
+        /* New Sections Styles */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .photo-frame {
+            height: 300px;
+            background: linear-gradient(45deg, var(--pink), var(--gold));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            animation: pulse 4s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .reason-card {
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s;
+        }
+
+        .reason-card.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 50px auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: var(--gold);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+
+        .timeline-item {
+            padding: 20px 40px;
+            position: relative;
+            width: 50%;
+            opacity: 0;
+            transition: all 1s;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background: var(--dark-glass);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .gift-box {
+            width: 220px;
+            height: 220px;
+            margin: 50px auto;
+            background: linear-gradient(45deg, #ff1493, #ff69b4);
+            border-radius: 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            animation: bounce 2s infinite;
+            transition: all 0.8s;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-25px); }
+        }
+
+        .gift-box.opened {
+            transform: scale(1.8) rotate(360deg);
+        }
+
+        .floating-note {
+            position: absolute;
+            background: rgba(255,255,255,0.15);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-style: italic;
+            font-size: 1.2rem;
+            pointer-events: none;
+            animation: float 18s linear forwards;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateX(-150px) translateY(100vh); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateX(110vw) translateY(-150px); opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3.8rem; }
+            nav { flex-direction: column; align-items: center; }
+            .glass-card { padding: 30px; margin: 20px; }
+            .timeline::before { left: 20px; }
+            .timeline-item { width: 100%; padding-left: 60px; padding-right: 0; left: 0 !important; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<audio id="bg-music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/08/31/audio_6c5fafe8c8.mp3?filename=love-story-109684.mp3" type="audio/mpeg">
+</audio>
+<div id="music-control" onclick="toggleMusic()">🔊</div>
+
+<!-- Home -->
+<section id="home" class="active">
+    <div class="glass-card" style="text-align:center; padding:100px 40px;">
+        <h1>Happy Birthday<br>CHETANA AASHRITA ♡</h1>
+        <p style="font-size:1.8rem; margin:50px 0; font-family:'Dancing Script',cursive; line-height:2.5rem;">
+            To my eternal love, my joy, my everything ♡<br>
+            This gift is crafted with endless love, just for you...
+        </p>
+        <button class="gold-btn" onclick="startSurprise()">Unwrap Your Magic 🎀</button>
+    </div>
+</section>
+
+<!-- Navigation -->
+<nav id="navigation" style="display:none;">
+    <button class="active" onclick="showSection('age')">Live Age</button>
+    <button onclick="showSection('bmi')">Health Hub</button>
+    <button onclick="showSection('cycle')">Cycle Tracker</button>
+    <button onclick="showSection('budget')">Budget Planner</button>
+    <button onclick="showSection('events')">Event Planner</button>
+    <button onclick="showSection('gallery')">Photo Memories</button>
+    <button onclick="showSection('reasons')">Why I Love You</button>
+    <button onclick="showSection('timeline')">Our Journey</button>
+    <button onclick="showSection('gift')">Digital Gift</button>
+    <button onclick="showSection('future')">Our Future Dreams</button>
+    <button onclick="showSection('quotes')">Love Messages</button>
+    <button onclick="showSection('tips')">Daily Tips</button>
+    <button onclick="showSection('loveletter')">Secret Letter</button>
+    <button onclick="showSection('notes')">Your Diary</button>
+</nav>
+
+<!-- Age Calculator -->
+<section id="age">
+    <div class="glass-card">
+        <h2>Your Live Age ⏱️</h2>
+        <p style="text-align:center; font-size:1.3rem; margin:20px 0;">
+            Born on <strong>1 January 2004</strong>
+        </p>
+        <div id="age-display" style="font-size:2.2rem; text-align:center; line-height:2.4rem; margin:40px 0; color:#ffd700;">
+            Calculating...
+        </div>
+        <hr style="border-color:var(--gold); margin:40px 0;">
+        <h3>Check Anyone's Age</h3>
+        <input type="date" id="custom-dob">
+        <button class="gold-btn" onclick="calculateCustomAge()">Calculate</button>
+        <div id="custom-age-result" style="margin-top:20px; font-size:1.4rem; text-align:center;"></div>
+    </div>
+</section>
+
+<!-- Health Hub -->
+<section id="bmi">
+    <div class="glass-card">
+        <h2>Health & Wellness Hub 💗</h2>
+        <h3>BMI Calculator</h3>
+        <input type="number" id="weight" placeholder="Weight (kg)">
+        <input type="number" id="height" placeholder="Height (cm)">
+        <button class="gold-btn" onclick="calculateBMI()">Calculate BMI</button>
+        <div id="bmi-result" style="margin:25px 0; font-size:1.3rem;"></div>
+
+        <h3>Daily Water Intake 💧</h3>
+        <input type="number" id="water-weight" placeholder="Your weight (kg)">
+        <button class="gold-btn" onclick="calculateWater()">Suggest Intake</button>
+        <div id="water-result" style="margin:20px 0;"></div>
+
+        <h3>Beauty & Wellness Tips</h3>
+        <p>• Drink warm lemon water daily for glowing skin<br>
+        • Sleep 7–9 hours for natural beauty<br>
+        • Practice yoga for inner peace<br>
+        • Eat berries & nuts for healthy hair<br>
+        • Smile often – it's your best makeup ♡</p>
+    </div>
+</section>
+
+<!-- Cycle Tracker -->
+<section id="cycle">
+    <div class="glass-card">
+        <h2>Menstrual Cycle Tracker 🌸</h2>
+        <label>Last Period Start Date</label>
+        <input type="date" id="last-period">
+        <button class="gold-btn" onclick="predictCycle()">Predict Next</button>
+        <div id="cycle-result" style="margin:25px 0; font-size:1.3rem;"></div>
+        <p style="margin-top:20px;"><strong>Self-Care:</strong> Warm baths, herbal tea, light walks, and extra love ♡</p>
+    </div>
+</section>
+
+<!-- Budget Planner -->
+<section id="budget">
+    <div class="glass-card">
+        <h2>Smart Budget Planner 💰</h2>
+        <input type="number" id="income" placeholder="Monthly Income (₹)">
+        <input type="number" id="expenses" placeholder="Monthly Expenses (₹)">
+        <button class="gold-btn" onclick="calculateBudget()">Analyze</button>
+        <div id="budget-result" style="margin:25px 0; font-size:1.4rem;"></div>
+    </div>
+</section>
+
+<!-- Event Planner -->
+<section id="events">
+    <div class="glass-card">
+        <h2>Event Planner 🎉</h2>
+        <input type="text" id="event-name" placeholder="Event Name (e.g. Our Date Night)">
+        <input type="date" id="event-date">
+        <button class="gold-btn" onclick="addEvent()">Add Event</button>
+        <div id="event-list" style="margin-top:30px;"></div>
+    </div>
+</section>
+
+<!-- Photo Memory Gallery -->
+<section id="gallery">
+    <div class="glass-card">
+        <h2>Our Cherished Memories 📸</h2>
+        <p style="text-align:center; font-size:1.4rem; margin:30px 0;">Every moment with you is priceless ♡</p>
+        <div class="gallery">
+            <div class="photo-frame">♡</div>
+            <div class="photo-frame">💕</div>
+            <div class="photo-frame">🌹</div>
+            <div class="photo-frame">✨</div>
+            <div class="photo-frame">😍</div>
+            <div class="photo-frame">🌟</div>
+            <div class="photo-frame">💋</div>
+            <div class="photo-frame">🦋</div>
+        </div>
+        <p style="text-align:center; margin-top:40px; font-style:italic;">(Replace with real photos later!)</p>
+    </div>
+</section>
+
+<!-- Reasons Why I Love You -->
+<section id="reasons">
+    <div class="glass-card">
+        <h2>Reasons Why I Love You 💖</h2>
+        <p style="text-align:center; margin-bottom:40px;">Special reasons from my heart...</p>
+        <div class="reasons-grid" id="reasons-grid"></div>
+    </div>
+</section>
+
+<!-- Our Love Timeline -->
+<section id="timeline">
+    <div class="glass-card">
+        <h2>Our Love Story Timeline 💞</h2>
+        <div class="timeline" id="love-timeline"></div>
+    </div>
+</section>
+
+<!-- Digital Gift Box -->
+<section id="gift">
+    <div class="glass-card" style="text-align:center;">
+        <h2>A Magical Gift Awaits 🎁</h2>
+        <p style="font-size:1.5rem; margin:40px 0;">Tap the box to reveal...</p>
+        <div class="gift-box" id="gift-box" onclick="openGift()">🎁</div>
+        <div id="gift-message" style="display:none; font-size:1.7rem; margin:60px 20px; line-height:2.8rem; font-style:italic;">
+            My love, this is my heart and promises – all yours forever.<br>
+            Real surprise waiting at home ♡
+        </div>
+    </div>
+</section>
+
+<!-- Our Future Dreams -->
+<section id="future">
+    <div class="glass-card">
+        <h2>Dreams For Our Forever 🌹</h2>
+        <p style="text-align:center; font-size:1.5rem; margin:40px 0; line-height:2.5rem;">
+            We'll travel, build a home, grow old together...<br>
+            <strong>Our best is yet to come.</strong>
+        </p>
+        <textarea rows="7" placeholder="Message to our future selves..."></textarea>
+        <button class="gold-btn" onclick="saveFutureMessage()">Seal It ♡</button>
+    </div>
+</section>
+
+<!-- Love Messages -->
+<section id="quotes">
+    <div class="glass-card" style="text-align:center;">
+        <h2>Love Messages From My Heart 💌</h2>
+        <button class="gold-btn" onclick="generateQuote()">New Message</button>
+        <p id="quote-display" style="font-size:1.8rem; margin:50px 20px; font-style:italic; min-height:120px;">
+            Click for a whisper of love ♡
+        </p>
+    </div>
+</section>
+
+<!-- Daily Tips -->
+<section id="tips">
+    <div class="glass-card" style="text-align:center;">
+        <h2>Today's Special Tip For You 🌟</h2>
+        <button class="gold-btn" onclick="generateTip()">New Tip</button>
+        <p id="tip-display" style="font-size:1.6rem; margin:50px 20px; line-height:2rem;"></p>
+    </div>
+</section>
+
+<!-- Secret Love Letter -->
+<section id="loveletter">
+    <div class="glass-card">
+        <h2>🔒 My Secret Love Letter</h2>
+        <input type="password" id="letter-pass" placeholder="Hint: Your pet name">
+        <button class="gold-btn" onclick="checkPassword()">Unlock</button>
+        <div id="letter-content" style="display:none; margin-top:40px; font-size:1.3rem; line-height:2.2rem;">
+            <p>My dearest Chetana Aashrita,</p>
+            <p>Watching you grow fills me with pride and love. Your smile, kindness, strength – everything is perfect.</p>
+            <p>I fall deeper in love every day. Thank you for being mine.</p>
+            <p style="text-align:right; margin-top:30px;">Forever yours,<br>[Your Name] ♡</p>
+        </div>
+    </div>
+</section>
+
+<!-- Diary -->
+<section id="notes">
+    <div class="glass-card">
+        <h2>Your Private Diary 📖</h2>
+        <textarea id="diary-entry" rows="8" placeholder="Your thoughts..."></textarea>
+        <button class="gold-btn" onclick="saveNote()">Save</button>
+        <button class="gold-btn" style="background:#a0333b;" onclick="clearNotes()">Clear All</button>
+        <div id="diary-display" style="margin-top:30px;"></div>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+    // Confetti
+    confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 } });
+
+    // Music
+    const music = document.getElementById('bg-music');
+    let isPlaying = false;
+    music.volume = 0.4;
+    function toggleMusic() {
+        if (isPlaying) {
+            music.pause();
+            document.getElementById('music-control').innerHTML = '🔇';
+        } else {
+            music.play();
+            document.getElementById('music-control').innerHTML = '🔊';
+        }
+        isPlaying = !isPlaying;
+    }
+
+    // Particles
+    function createParticle() {
+        const p = document.createElement('div');
+        p.classList.add('particle');
+        p.innerHTML = Math.random() > 0.3 ? '♡' : '✨';
+        p.style.fontSize = Math.random() * 30 + 20 + 'px';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.color = Math.random() > 0.5 ? '#ffd700' : '#ff69b4';
+        p.style.animationDuration = Math.random() * 12 + 10 + 's';
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 22000);
+    }
+    setInterval(createParticle, 400);
+
+    // Floating Love Notes
+    const floatingNotes = [
+        "You are my forever",
+        "I love you endlessly",
+        "My heart beats for you",
+        "You make life magical",
+        "Together forever",
+        "You're my dream"
+    ];
+    function createFloatingNote() {
+        const note = document.createElement('div');
+        note.classList.add('floating-note');
+        note.textContent = floatingNotes[Math.floor(Math.random() * floatingNotes.length)];
+        note.style.top = Math.random() * 70 + 10 + 'vh';
+        document.body.appendChild(note);
+        setTimeout(() => note.remove(), 18000);
+    }
+    setInterval(createFloatingNote, 7000);
+
+    // Navigation
+    function showSection(id) {
+        document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        const btn = document.querySelector(`nav button[onclick="showSection('${id}')"]`);
+        if (btn) btn.classList.add('active');
+
+        // Load dynamic content
+        if (id === 'reasons') loadReasons();
+        if (id === 'timeline') loadTimeline();
+        if (id === 'events') loadEvents();
+        if (id === 'notes') loadNotes();
+        if (id === 'tips') generateTip(); // Initial tip
+        if (id === 'quotes') generateQuote(); // Initial quote
+    }
+
+    function startSurprise() {
+        document.getElementById('home').classList.remove('active');
+        document.getElementById('navigation').style.display = 'flex';
+        showSection('age');
+        confetti({ particleCount: 300, spread: 120 });
+        if (!isPlaying) toggleMusic();
+    }
+
+// Live Age Calculator (Accurate with Upgrades)
+const birthDate = new Date('2004-01-01T00:00:00');
+
+function updateAge() {
+    const now = new Date();
+    let years = now.getFullYear() - birthDate.getFullYear();
+    let months = now.getMonth() - birthDate.getMonth();
+    let days = now.getDate() - birthDate.getDate();
+
+    // Preserve original corrections
+    if (days < 0) {
+        months--;
+        const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        days += prevMonthDays;
+    }
+    if (months < 0) {
+        years--;
+        months += 12;
+    }
+
+    const diffMs = now - birthDate;
+    const totalSeconds = Math.floor(diffMs / 1000);
+    const seconds = totalSeconds % 60;
+    const totalMinutes = totalSeconds / 60;
+    const minutes = Math.floor(totalMinutes % 60);
+    const totalHours = totalMinutes / 60;
+    const hours = Math.floor(totalHours % 24);
+
+    // ⭐ Additional upgraded features (DO NOT break existing features)
+
+    const milliseconds = diffMs % 1000;
+    const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    const totalWeeks = Math.floor(totalDays / 7);
+
+    // Zodiac signs with theme color
+    const zodiacSigns = [
+        { sign: "Capricorn", emoji: "♑", start: "12-22", end: "01-19", color: "#b39b72" },
+        { sign: "Aquarius", emoji: "♒", start: "01-20", end: "02-18", color: "#4fc3f7" },
+        { sign: "Pisces", emoji: "♓", start: "02-19", end: "03-20", color: "#9575cd" },
+        { sign: "Aries", emoji: "♈", start: "03-21", end: "04-19", color: "#ff7043" },
+        { sign: "Taurus", emoji: "♉", start: "04-20", end: "05-20", color: "#8d6e63" },
+        { sign: "Gemini", emoji: "♊", start: "05-21", end: "06-20", color: "#ffe082" },
+        { sign: "Cancer", emoji: "♋", start: "06-21", end: "07-22", color: "#4dd0e1" },
+        { sign: "Leo", emoji: "♌", start: "07-23", end: "08-22", color: "#ffca28" },
+        { sign: "Virgo", emoji: "♍", start: "08-23", end: "09-22", color: "#a1887f" },
+        { sign: "Libra", emoji: "♎", start: "09-23", end: "10-22", color: "#f48fb1" },
+        { sign: "Scorpio", emoji: "♏", start: "10-23", end: "11-21", color: "#ce93d8" },
+        { sign: "Sagittarius", emoji: "♐", start: "11-22", end: "12-21", color: "#81d4fa" }
+    ];
+
+    const birthMonthDay = birthDate.toISOString().slice(5, 10);
+    const zodiac = zodiacSigns.find(z =>
+        (birthMonthDay >= z.start && birthMonthDay <= z.end) ||
+        (z.start > z.end && (birthMonthDay >= z.start || birthMonthDay <= z.end))
+    );
+
+    // Birthstone
+    const birthstones = {
+        January: "Garnet",
+        February: "Amethyst",
+        March: "Aquamarine",
+        April: "Diamond",
+        May: "Emerald",
+        June: "Pearl",
+        July: "Ruby",
+        August: "Peridot",
+        September: "Sapphire",
+        October: "Opal",
+        November: "Topaz",
+        December: "Turquoise"
+    };
+    const monthName = birthDate.toLocaleString('default', { month: 'long' });
+    const birthStone = birthstones[monthName];
+
+    // Chinese Zodiac
+    const chinese = ["Monkey","Rooster","Dog","Pig","Rat","Ox","Tiger","Rabbit","Dragon","Snake","Horse","Goat"];
+    const chineseZodiac = chinese[birthDate.getFullYear() % 12];
+
+    // Heartbeats and breath estimates
+    const heartbeats = Math.floor(totalMinutes * 70);
+    const breaths = Math.floor(totalMinutes * 16);
+
+    // Next birthday countdown
+    const nextBirthday = new Date(now.getFullYear(), birthDate.getMonth(), birthDate.getDate());
+    if (nextBirthday < now) nextBirthday.setFullYear(now.getFullYear() + 1);
+    const diffNext = nextBirthday - now;
+    const daysLeft = Math.floor(diffNext / (1000 * 60 * 60 * 24));
+    const hrsLeft = Math.floor((diffNext / (1000 * 60 * 60)) % 24);
+    const minsLeft = Math.floor((diffNext / (1000 * 60)) % 60);
+    const secsLeft = Math.floor((diffNext / 1000) % 60);
+
+    // Age on planets
+    const earthAge = years + months/12 + days/365;
+    const planetAge = {
+        Mercury: (earthAge / 0.24).toFixed(2),
+        Venus: (earthAge / 0.62).toFixed(2),
+        Mars: (earthAge / 1.88).toFixed(2),
+        Jupiter: (earthAge / 11.86).toFixed(2)
+    };
+
+    // UI Output — original age preserved, extras added below it
+    document.getElementById('age-display').innerHTML = `
+        <span style="color:${zodiac.color}; font-weight:bold;">${zodiac.emoji} ${zodiac.sign}</span><br><br>
+
+        <strong>${years}</strong> years<br>
+        <strong>${months}</strong> months<br>
+        <strong>${days}</strong> days<br>
+        <strong>${hours}</strong> hours<br>
+        <strong>${minutes}</strong> minutes<br>
+        <strong>${seconds}</strong> seconds<br>
+        <strong>${milliseconds}</strong> milliseconds<br><br>
+
+        🌍 Total Days: ${totalDays}<br>
+        📅 Total Weeks: ${totalWeeks}<br>
+        ❤️ Heartbeats: ${heartbeats.toLocaleString()}<br>
+        🌬️ Breaths: ${breaths.toLocaleString()}<br><br>
+
+        🎯 Next Birthday In:<br>
+        ${daysLeft} days ${hrsLeft} hrs ${minsLeft} mins ${secsLeft} secs 🎉<br><br>
+
+        🪐 Age On Planets:<br>
+        ☿ Mercury: ${planetAge.Mercury}<br>
+        ♀ Venus: ${planetAge.Venus}<br>
+        ♂ Mars: ${planetAge.Mars}<br>
+        ♃ Jupiter: ${planetAge.Jupiter}<br><br>
+
+        💎 Birthstone: ${birthStone}<br>
+        🐲 Chinese Zodiac: ${chineseZodiac}<br>
+    `;
+}
+
+// interval preserved
+setInterval(updateAge, 1000);
+updateAge();
+
+
+// Custom Age - untouched
+function calculateCustomAge() {
+    const dobInput = document.getElementById('custom-dob').value;
+    if (!dobInput) return alert('Select a date');
+    const dob = new Date(dobInput);
+    const now = new Date();
+    let years = now.getFullYear() - dob.getFullYear();
+    if (now.getMonth() < dob.getMonth() || (now.getMonth() === dob.getMonth() && now.getDate() < dob.getDate())) years--;
+    document.getElementById('custom-age-result').innerHTML = `Approximately <strong>${years}</strong> years old`;
+}
+
+    // BMI
+    function calculateBMI() {
+        const w = parseFloat(document.getElementById('weight').value);
+        const h = parseFloat(document.getElementById('height').value) / 100;
+        if (!w || !h) return alert('Enter weight and height');
+        const bmi = (w / (h * h)).toFixed(1);
+        let msg = `BMI: <strong>${bmi}</strong><br>`;
+        if (bmi < 18.5) msg += "Underweight – Nourish yourself ♡";
+        else if (bmi < 25) msg += "<strong>Perfect & Healthy!</strong> Keep glowing 🌟";
+        else if (bmi < 30) msg += "Slightly overweight – You're beautiful anyway";
+        else msg += "Obese – Let's work together";
+        document.getElementById('bmi-result').innerHTML = msg;
+    }
+
+    // Water
+    function calculateWater() {
+        const w = parseFloat(document.getElementById('water-weight').value);
+        if (!w) return alert('Enter weight');
+        const liters = (w * 0.033).toFixed(1);
+        document.getElementById('water-result').innerHTML = `Drink <strong>${liters} liters</strong> daily 💧`;
+    }
+
+    // Cycle
+    function predictCycle() {
+        const date = document.getElementById('last-period').value;
+        if (!date) return alert('Enter date');
+        const last = new Date(date);
+        const next = new Date(last);
+        next.setDate(next.getDate() + 28);
+        document.getElementById('cycle-result').innerHTML = `
+            Next period around: <strong>${next.toDateString()}</strong><br>
+            Love yourself extra ♡
+        `;
+    }
+
+    // Budget
+    function calculateBudget() {
+        const income = parseFloat(document.getElementById('income').value);
+        const exp = parseFloat(document.getElementById('expenses').value);
+        if (isNaN(income) || isNaN(exp)) return alert('Enter numbers');
+        const savings = income - exp;
+        const percent = income ? ((savings / income) * 100).toFixed(1) : 0;
+        document.getElementById('budget-result').innerHTML = savings >= 0 
+            ? `Save <strong>₹${savings}</strong> (${percent}%) 🎉`
+            : `Overspending <strong>₹${-savings}</strong>`;
+    }
+
+    // Events
+    function addEvent() {
+        const name = document.getElementById('event-name').value.trim();
+        const date = document.getElementById('event-date').value;
+        if (!name || !date) return alert('Fill both');
+        let events = JSON.parse(localStorage.getItem('events') || '[]');
+        events.push({name, date});
+        localStorage.setItem('events', JSON.stringify(events));
+        loadEvents();
+        document.getElementById('event-name').value = '';
+        document.getElementById('event-date').value = '';
+    }
+
+    function loadEvents() {
+        const events = JSON.parse(localStorage.getItem('events') || '[]');
+        let html = '<h3>Your Events</h3>';
+        if (events.length === 0) html += '<p>No events ♡</p>';
+        events.forEach(e => {
+            const daysLeft = Math.ceil((new Date(e.date) - new Date()) / (86400000));
+            const status = daysLeft > 0 ? `${daysLeft} days left` : daysLeft === 0 ? 'Today!' : 'Passed';
+            html += `<p><strong>${e.name}</strong> - ${e.date} (${status})</p>`;
+        });
+        document.getElementById('event-list').innerHTML = html;
+    }
+
+    // Love Quotes
+    const loveQuotes = [
+        "You are my today and all of my tomorrows ♡",
+        "I love you more than yesterday, less than tomorrow",
+        "Your voice is my favorite sound",
+        "In your smile, I see something more beautiful than stars",
+        "You make my heart smile every day",
+        "I choose you. And I'll choose you over and over",
+        "You are my favorite notification",
+        "Forever is not long enough with you",
+        "You are my sun, my moon, and all my stars",
+        "My heart is perfect because you are in it"
+    ];
+
+    function generateQuote() {
+        const q = loveQuotes[Math.floor(Math.random() * loveQuotes.length)];
+        document.getElementById('quote-display').innerHTML = `“${q}” ♡`;
+    }
+
+    // Daily Tips
+    const dailyTips = [
+        "Drink warm water with lemon every morning for glowing skin",
+        "Take a deep breath and smile – you are beautiful",
+        "You are stronger than your toughest days",
+        "Save 20% of your income – future you will thank you",
+        "Walk 20 minutes daily – it clears mind and body",
+        "Read one page of a book today – knowledge is power",
+        "Say 'I love you' to yourself in the mirror",
+        "Eat one fruit today – your body deserves it",
+        "Sleep early tonight – rest is self-love",
+        "You are capable of amazing things, believe it"
+    ];
+
+    function generateTip() {
+        const t = dailyTips[Math.floor(Math.random() * dailyTips.length)];
+        document.getElementById('tip-display').innerHTML = t;
+    }
+
+    // Secret Letter
+    function checkPassword() {
+        const pass = document.getElementById('letter-pass').value.toLowerCase();
+        if (['love', 'baby', 'chetanu', 'aashrita', 'darling', 'sweetie', 'princess'].includes(pass)) {
+            document.getElementById('letter-content').style.display = 'block';
+            confetti({ particleCount: 150, spread: 90 });
+        } else {
+            alert('Wrong password, my love ♡ Try again!');
+        }
+    }
+
+    // Diary
+    function saveNote() {
+        const text = document.getElementById('diary-entry').value.trim();
+        if (!text) return alert('Write something');
+        let notes = JSON.parse(localStorage.getItem('diary') || '[]');
+        notes.push({date: new Date().toLocaleString(), text});
+        localStorage.setItem('diary', JSON.stringify(notes));
+        document.getElementById('diary-entry').value = '';
+        loadNotes();
+    }
+
+    function loadNotes() {
+        const notes = JSON.parse(localStorage.getItem('diary') || '[]');
+        let html = '<h3>Your Entries</h3>';
+        if (notes.length === 0) html += '<p>No entries yet ♡</p>';
+        notes.reverse().forEach(n => {
+            html += `<div style="background:rgba(255,255,255,0.08); padding:18px; margin:15px 0; border-radius:15px;">
+                <small>${n.date}</small><p style="margin-top:8px;">${n.text}</p></div>`;
+        });
+        document.getElementById('diary-display').innerHTML = html;
+    }
+
+    function clearNotes() {
+        if (confirm('Delete all?')) {
+            localStorage.removeItem('diary');
+            loadNotes();
+        }
+    }
+
+    // Reasons
+    const reasons = [
+        "Your radiant smile lights up my world",
+        "Your kindness touches everyone",
+        "Your laugh is my favorite music",
+        "Your strength inspires me",
+        "Your pure heart",
+        "You make ordinary moments magical",
+        "Your intelligence and passion",
+        "You always believe in me",
+        "Your gentle hugs",
+        "The way you say my name",
+        "Your dreams drive me",
+        "You make me better",
+        "Your grace",
+        "The sparkle in your eyes",
+        "Your loyalty",
+        "How you love completely",
+        "Your playfulness",
+        "Your thoughtfulness",
+        "You fit perfectly in my arms",
+        "Your 'I love you'",
+        "Because you are YOU ♡",
+        "Forever and always"
+    ];
+
+    function loadReasons() {
+        const grid = document.getElementById('reasons-grid');
+        grid.innerHTML = '';
+        reasons.forEach((r, i) => {
+            const card = document.createElement('div');
+            card.className = 'reason-card';
+            card.innerHTML = `<strong>${i+1}.</strong> ${r}`;
+            grid.appendChild(card);
+            setTimeout(() => card.classList.add('visible'), i * 150);
+        });
+    }
+
+    // Timeline
+    const timelineEvents = [
+        { year: "We Met", desc: "My life changed ♡" },
+        { year: "First Date", desc: "Magic began" },
+        { year: "First I Love You", desc: "Happiest words" },
+        { year: "Many Memories", desc: "Laughter and love" },
+        { year: "Today", desc: "Your special day" },
+        { year: "Forever", desc: "Our future awaits..." }
+    ];
+
+    function loadTimeline() {
+        const container = document.getElementById('love-timeline');
+        container.innerHTML = '';
+        timelineEvents.forEach((e, i) => {
+            const item = document.createElement('div');
+            item.className = 'timeline-item';
+            item.innerHTML = `<div class="timeline-content"><h3>${e.year}</h3><p>${e.desc}</p></div>`;
+            container.appendChild(item);
+            setTimeout(() => item.classList.add('visible'), i * 400);
+        });
+    }
+
+    // Gift
+    function openGift() {
+        const box = document.getElementById('gift-box');
+        box.classList.add('opened');
+        document.getElementById('gift-message').style.display = 'block';
+        confetti({ particleCount: 300, spread: 120 });
+        setTimeout(() => { box.style.opacity = '0'; }, 1500);
+    }
+
+    // Future Message
+    function saveFutureMessage() {
+        const msg = document.querySelector('#future textarea').value.trim();
+        if (!msg) return alert('Write something ♡');
+        localStorage.setItem('futureDream', msg);
+        confetti({ particleCount: 100 });
+        alert('Saved for our future! 💕');
+    }
+
+    // Load saved future
+    window.addEventListener('load', () => {
+        const saved = localStorage.getItem('futureDream');
+        if (saved && document.querySelector('#future textarea')) {
+            document.querySelector('#future textarea').value = saved;
+        }
+        generateTip(); // Initial tip
+        generateQuote(); // Initial quote
+    });
+</script>
+</body>
+</html>
