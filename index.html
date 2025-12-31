@@ -42,6 +42,8 @@
             pointer-events: none;
             animation: fall linear forwards;
             user-select: none;
+            will-change: transform, opacity;
+            backface-visibility: hidden;
         }
 
         @keyframes fall {
@@ -299,6 +301,8 @@
             pointer-events: none;
             animation: float 18s linear forwards;
             opacity: 0;
+            will-change: transform, opacity;
+            backface-visibility: hidden;
         }
 
         @keyframes float {
@@ -311,9 +315,11 @@
         @media (max-width: 768px) {
             h1 { font-size: 3.8rem; }
             nav { flex-direction: column; align-items: center; }
-            .glass-card { padding: 30px; margin: 20px; }
+            .glass-card { padding: 30px; margin: 20px; min-height: calc(100vh - 100px); }
             .timeline::before { left: 20px; }
             .timeline-item { width: 100%; padding-left: 60px; padding-right: 0; left: 0 !important; }
+            body { animation-duration: 30s; }
+            .particle, .floating-note { animation-duration: 15s; }
         }
     </style>
 </head>
@@ -642,7 +648,7 @@
         document.body.appendChild(p);
         setTimeout(() => p.remove(), 22000);
     }
-    setInterval(createParticle, 600);
+    setInterval(createParticle, 800); // Increased interval for performance
 
    // Floating Birthday Notes (Mature, Meaningful & Birthday-Themed)
 const floatingNotes = [
@@ -666,7 +672,7 @@ const floatingNotes = [
         document.body.appendChild(note);
         setTimeout(() => note.remove(), 18000);
     }
-    setInterval(createFloatingNote, 7000);
+    setInterval(createFloatingNote, 12000); // Increased interval for performance
 
     // Navigation
     function showSection(id) {
@@ -1342,7 +1348,7 @@ function checkPassword() {
         }
     }
 
-   // Reasons (Mature, Professional & Respectful)
+   // Reasons (Mature, professional & Respectful)
 const reasons = [
     "Your intelligence and clarity of thought stand out consistently.",
     "You understand situations deeply before responding.",
