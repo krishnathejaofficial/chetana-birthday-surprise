@@ -6,8 +6,8 @@
     <title>Happy Birthday CHETANA AASHRITA ♡</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
         :root {
             --wine: #722f37;
             --wine-deep: #4a1620;
@@ -58,11 +58,11 @@
             box-shadow: 0 12px 50px rgba(0,0,0,0.6);
             margin: 30px auto;
             max-width: 1000px;
-            transition: all 0.4s;
+            transition: box-shadow 0.4s ease, transform 0.4s ease;
         }
 
         .glass-card:hover {
-            transform: translateY(-10px);
+            transform: translateY(-5px);
             box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
         }
 
@@ -92,7 +92,7 @@
         }
 
         .gold-btn:hover {
-            transform: scale(1.1);
+            transform: scale(1.05);
             box-shadow: 0 0 40px var(--gold-glow);
         }
 
@@ -191,7 +191,11 @@
             align-items: center;
             justify-content: center;
             font-size: 4rem;
-            animation: pulse 4s infinite;
+            transition: transform 0.4s ease;
+        }
+
+        .photo-frame:hover {
+            transform: scale(1.05);
         }
 
         @keyframes pulse {
@@ -213,7 +217,7 @@
             text-align: center;
             transform: translateY(50px);
             opacity: 0;
-            transition: all 0.8s;
+            transition: all 0.8s ease;
         }
 
         .reason-card.visible {
@@ -243,7 +247,7 @@
             position: relative;
             width: 50%;
             opacity: 0;
-            transition: all 1s;
+            transition: all 1s ease;
         }
 
         .timeline-item.visible {
@@ -272,8 +276,8 @@
             align-items: center;
             justify-content: center;
             font-size: 6rem;
-            animation: bounce 2s infinite;
-            transition: all 0.8s;
+            animation: bounce 2s infinite ease-in-out;
+            transition: all 0.8s ease;
         }
 
         @keyframes bounce {
@@ -637,7 +641,7 @@
         document.body.appendChild(p);
         setTimeout(() => p.remove(), 22000);
     }
-    setInterval(createParticle, 400);
+    setInterval(createParticle, 600);
 
    // Floating Birthday Notes (Mature, Meaningful & Birthday-Themed)
 const floatingNotes = [
@@ -824,16 +828,16 @@ setInterval(updateAge, 1000);
 updateAge();
 
 
-// Custom Age - untouched
-function calculateCustomAge() {
-    const dobInput = document.getElementById('custom-dob').value;
-    if (!dobInput) return alert('Select a date');
-    const dob = new Date(dobInput);
-    const now = new Date();
-    let years = now.getFullYear() - dob.getFullYear();
-    if (now.getMonth() < dob.getMonth() || (now.getMonth() === dob.getMonth() && now.getDate() < dob.getDate())) years--;
-    document.getElementById('custom-age-result').innerHTML = `Approximately <strong>${years}</strong> years old`;
-}
+    // Custom Age - untouched
+    function calculateCustomAge() {
+        const dobInput = document.getElementById('custom-dob').value;
+        if (!dobInput) return alert('Select a date');
+        const dob = new Date(dobInput);
+        const now = new Date();
+        let years = now.getFullYear() - dob.getFullYear();
+        if (now.getMonth() < dob.getMonth() || (now.getMonth() === dob.getMonth() && now.getDate() < dob.getDate())) years--;
+        document.getElementById('custom-age-result').innerHTML = `Approximately <strong>${years}</strong> years old`;
+    }
 
     // 🌷 Gentle BMI + Wellness Companion (No CSS, Copy-Paste Ready)
 function calculateBMI() {
@@ -1355,7 +1359,7 @@ const reasons = [
     "You maintain dignity even during disagreements.",
     "Your fairness in judgment shows strong character.",
     "You listen carefully before forming conclusions.",
-    "Your academic excellence is backed by genuine effort.",
+    "Your academic excellence reflects genuine effort.",
     "You are naturally graceful in both behavior and thought.",
     "Your presence brings stability rather than chaos.",
     "You respect boundaries and expect the same maturity in return.",
@@ -1425,5 +1429,4 @@ const timelineEvents = [
         generateQuote(); // Initial quote
     });
 </script>
-</body>
 </html>
