@@ -4,7 +4,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { FlaskConical, X } from 'lucide-react';
 import { PETRI_WISHES } from '../data/science';
 import { useLocalStorage } from '../hooks';
-import { burst, vibrate } from '../lib/utils';
+import { burst, celebration, fillAge, vibrate } from '../lib/utils';
+import { PERSON } from '../data/content';
 import { Section, SectionHead } from './ui';
 
 const COLORS = ['#ff8fab', '#f2c48d', '#9ad7ff', '#b9f5c8', '#d7b8ff', '#ffd6e0'];
@@ -64,7 +65,7 @@ export default function Petri() {
               <button className="icon-btn close" onClick={() => setOpen(null)} aria-label="Close"><X size={16} /></button>
               <span className="petri-dot" />
               <small>Colony #{String(open + 1).padStart(2, '0')} · Observation</small>
-              <p>{PETRI_WISHES[open]}</p>
+              <p>{fillAge(PETRI_WISHES[open], celebration(PERSON.birthDate))}</p>
             </motion.div>
           </motion.div>
         )}

@@ -1,11 +1,15 @@
 import { motion } from 'framer-motion';
 import { NOTEBOOK } from '../data/science';
+import { PERSON } from '../data/content';
+import { celebration, fillAge } from '../lib/utils';
 import { Section, SectionHead } from './ui';
 
 export default function LabNotebook() {
+  const c = celebration(PERSON.birthDate);
+  const f = s => fillAge(s, c);
   return (
     <Section id="lab">
-      <SectionHead eyebrow="Lab notebook" title="Experiment *log*, page 23" sub="Recorded carefully, as every good scientist does." />
+      <SectionHead eyebrow="Lab notebook" title={`Experiment *log*, page ${c.age}`} sub="Recorded carefully, as every good scientist does." />
       <motion.article
         className="notebook"
         initial={{ opacity: 0, rotate: -2, y: 30 }}
@@ -14,9 +18,9 @@ export default function LabNotebook() {
         transition={{ duration: 0.8 }}
       >
         <div className="nb-head">
-          <h3>{NOTEBOOK.title}</h3>
+          <h3>{f(NOTEBOOK.title)}</h3>
           <div className="nb-meta">
-            <span><small>Date</small>{NOTEBOOK.date}</span>
+            <span><small>Date</small>{f(NOTEBOOK.date)}</span>
             <span><small>Researcher</small>{NOTEBOOK.researcher}</span>
             <span><small>Lab</small>{NOTEBOOK.location}</span>
           </div>
@@ -30,7 +34,7 @@ export default function LabNotebook() {
             viewport={{ once: true }}
             transition={{ delay: 0.2 + i * 0.12 }}
           >
-            <b>{k}:</b> <span>{v}</span>
+            <b>{k}:</b> <span>{f(v)}</span>
           </motion.div>
         ))}
         <motion.div
@@ -40,8 +44,8 @@ export default function LabNotebook() {
           viewport={{ once: true, amount: 1 }}
           transition={{ delay: 0.9, type: 'spring', stiffness: 260, damping: 16 }}
         >
-          <span>{NOTEBOOK.stamp[0]}</span>
-          <b>{NOTEBOOK.stamp[1]}</b>
+          <span>{f(NOTEBOOK.stamp[0])}</span>
+          <b>{f(NOTEBOOK.stamp[1])}</b>
           <span>Verified ✓</span>
         </motion.div>
         <div className="nb-sign">Signed, Krishna <small>(witness)</small></div>

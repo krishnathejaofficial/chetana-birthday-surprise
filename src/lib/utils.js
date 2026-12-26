@@ -110,3 +110,22 @@ export const vibrate = p => { try { navigator.vibrate && navigator.vibrate(p); }
 export const flag = name => { try { return new URLSearchParams(location.search).has(name); } catch { return false; } };
 /** True on her birthday (1 Jan), or when previewing with ?bday=1. */
 export const isBirthdayNow = (now, birth) => isSameMonthDay(now, birth) || flag('bday');
+
+/**
+ * Which birthday the site is celebrating right now, so it keeps working every year.
+ * Up to 60 days after the birthday it is the one just celebrated; after that, the next one.
+ */
+export function celebration(birth, now = new Date()) {
+  const thisYear = new Date(now.getFullYear(), birth.getMonth(), birth.getDate());
+  const sinceThis = (now - thisYear) / DAY;
+  const year = sinceThis >= 0 && sinceThis < 60 ? now.getFullYear() : nextOccurrence(birth, now).getFullYear();
+  const age = year - birth.getFullYear();
+  return { age, ageth: ordinal(age), prev: age - 1, year };
+}
+
+/** Fills {age} {ageth} {prev} {year} tokens in a string. */
+export const fillAge = (s, c) => String(s)
+  .replace(/\{ageth\}/g, c.ageth).replace(/\{age\}/g, c.age).replace(/\{prev\}/g, c.prev).replace(/\{year\}/g, c.year);
+
+/** Whole years (with one decimal) between two dates. */
+export const yearsBetween = (a, b = new Date()) => Math.floor(((b - a) / (365.25 * DAY)) * 2) / 2;

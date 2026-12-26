@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
-import { DatabaseBackup, Download, HardDriveUpload, ShieldCheck } from 'lucide-react';
+import { CloudDownload, CloudUpload, DatabaseBackup, Download, HardDriveUpload, Loader2, ShieldCheck } from 'lucide-react';
+import { api, hasBackend, session } from '../../lib/api';
 import { useToast } from '../Toast';
 import { Note, StatGrid } from './shared';
 
@@ -10,6 +11,7 @@ function snapshot() {
   const data = {};
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
+    if (k.startsWith('chat.')) continue; // never put the chat login in a backup file
     data[k] = localStorage.getItem(k);
   }
   return data;
@@ -21,6 +23,36 @@ export default function Backup() {
   const [last, setLast] = useState(() => localStorage.getItem('lastBackup'));
   const data = snapshot();
   const keys = Object.keys(data).filter(k => k !== 'lastBackup');
+  const [busy, setBusy] = useState('');
+  const [cloud, setCloud] = useState(() => localStorage.getItem('lastCloudBackup'));
+  const loggedIn = hasBackend() && !!session.get();
+
+  const cloudSave = async () => {
+    setBusy('save');
+    try {
+      const json = JSON.stringify({ app: APP, version: 1, created: new Date().toISOString(), data: snapshot() });
+      const r = await api('backupSave', { data: json }, { auth: true, timeout: 90000 });
+      if (!r.ok) throw new Error(r.error);
+      const now = new Date().toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+      localStorage.setItem('lastCloudBackup', now); setCloud(now);
+      toast('Saved to your private Google Drive', CloudUpload);
+    } catch (e) { toast(e.message || 'Could not save', CloudUpload); }
+    finally { setBusy(''); }
+  };
+
+  const cloudLoad = async () => {
+    if (!confirm('Restore from the cloud? It replaces what is saved on this phone now.')) return;
+    setBusy('load');
+    try {
+      const r = await api('backupLoad', {}, { auth: true, timeout: 90000 });
+      if (!r.ok) throw new Error(r.error);
+      const parsed = JSON.parse(r.data);
+      if (parsed.app !== APP) throw new Error('Backup not found');
+      Object.entries(parsed.data).forEach(([k, v]) => localStorage.setItem(k, v));
+      toast('Restored. Reloading…', CloudDownload);
+      setTimeout(() => location.reload(), 900);
+    } catch (e) { toast(e.message || 'Could not restore', CloudDownload); setBusy(''); }
+  };
   const size = Math.round(new Blob([JSON.stringify(data)]).size / 1024);
 
   const backup = async () => {
@@ -66,6 +98,18 @@ export default function Backup() {
       <button className="btn primary block" onClick={backup}><Download size={17} />Back up everything</button>
       <button className="btn ghost block mt-sm" onClick={() => file.current?.click()}><HardDriveUpload size={17} />Restore from a backup</button>
       <input ref={file} type="file" accept="application/json,.json" hidden onChange={restore} />
+      {hasBackend() && (
+        <div className="cloud-box">
+          <b><CloudUpload size={16} />Cloud backup</b>
+          {loggedIn ? (
+            <>
+              <p>Saved in your private Google Drive folder, so it works even if you change phones. Last cloud save: {cloud || 'never'}.</p>
+              <button className="btn primary block" onClick={cloudSave} disabled={!!busy}>{busy === 'save' ? <Loader2 className="spin" size={17} /> : <CloudUpload size={17} />}Save to cloud</button>
+              <button className="btn ghost block mt-sm" onClick={cloudLoad} disabled={!!busy}>{busy === 'load' ? <Loader2 className="spin" size={17} /> : <CloudDownload size={17} />}Restore from cloud</button>
+            </>
+          ) : <p>Unlock the chat once (win the Star Lock game) to turn on cloud backup.</p>}
+        </div>
+      )}
       <Note icon={DatabaseBackup}>On iPhone: tap Back up, then "Save to Files". To restore, tap Restore and pick the file from Files.</Note>
     </>
   );

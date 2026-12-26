@@ -43,6 +43,14 @@ export default function Intro({ onOpen }) {
     return `${days} ${days === 1 ? 'day' : 'days'} to your ${ordinal(next.getFullYear() - b.getFullYear())}`;
   }, []);
 
+  // Birthday season (a month either side): "Happy Birthday". The rest of the year: "Hello again".
+  const season = useMemo(() => {
+    const now = new Date(), b = PERSON.birthDate;
+    const toNext = (nextOccurrence(b, now) - now) / DAY;
+    const since = (now - new Date(now.getFullYear(), b.getMonth(), b.getDate())) / DAY;
+    return isSameMonthDay(now, b) || toNext <= 31 || (since >= 0 && since <= 31);
+  }, []);
+
   const handleOpen = () => {
     if (open) return;
     setOpen(true);
@@ -122,7 +130,7 @@ export default function Intro({ onOpen }) {
                     <div className="env-back" />
                     <div className="env-letter">
                       <small>For you</small>
-                      <span className="script">Happy Birthday</span>
+                      <span className="script">{season ? 'Happy Birthday' : 'Hello again'}</span>
                       <em>{PERSON.nickname}</em>
                     </div>
                     <div className="env-front" />

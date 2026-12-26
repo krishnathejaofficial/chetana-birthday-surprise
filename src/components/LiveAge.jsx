@@ -1,23 +1,17 @@
 import { motion } from 'framer-motion';
-import { Calendar, Gem, Globe, Heart, Hourglass, Moon, Sparkles, Star, Wind } from 'lucide-react';
+import { Calendar, Globe, Heart, Hourglass, Wind } from 'lucide-react';
 import { PERSON } from '../data/content';
 import { DAY, diffYMD, fmt, pad } from '../lib/utils';
 import { useNow } from '../hooks';
 import { IconBox, Reveal, Section, SectionHead } from './ui';
+import Cosmic from './Cosmic';
 
-const PLANETS = [
-  ['Mercury', 0.2408, 'p-me'],
-  ['Venus', 0.6152, 'p-ve'],
-  ['Mars', 1.8808, 'p-ma'],
-  ['Jupiter', 11.862, 'p-ju']
-];
 
 export default function LiveAge({ onOpenTool }) {
   const now = useNow(1000);
   const birth = PERSON.birthDate;
   const { y, m, d } = diffYMD(birth, now);
   const ms = now - birth, mins = ms / 6e4, days = ms / DAY;
-  const earthYears = ms / (365.25 * DAY);
 
   const tiles = [
     [y, 'Years', true], [m, 'Months'], [d, 'Days'],
@@ -49,22 +43,7 @@ export default function LiveAge({ onOpenTool }) {
         ))}
       </Reveal>
 
-      <Reveal as="h3" className="sub-title"><Sparkles size={20} />The cosmic you</Reveal>
-      <Reveal className="cosmic">
-        <div className="cosmic-card"><Star size={24} /><b>Capricorn</b><span>Zodiac sign</span></div>
-        <div className="cosmic-card"><Gem size={24} /><b>Garnet</b><span>Birthstone</span></div>
-        <div className="cosmic-card"><Moon size={24} /><b>Goat</b><span>Chinese zodiac</span></div>
-      </Reveal>
-
-      <Reveal as="h3" className="sub-title"><Globe size={20} />Your age on other planets</Reveal>
-      <Reveal className="planets">
-        {PLANETS.map(([name, ratio, cls]) => (
-          <div className="planet" key={name}>
-            <i className={cls} />
-            <div><b>{(earthYears / ratio).toFixed(ratio > 5 ? 2 : 1)}</b><span>{name} years</span></div>
-          </div>
-        ))}
-      </Reveal>
+      <Cosmic />
 
       <Reveal>
         <motion.button className="btn ghost block mt" whileTap={{ scale: 0.97 }} onClick={() => onOpenTool('age')}>

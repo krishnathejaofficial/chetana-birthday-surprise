@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
 import { Briefcase, Cake, ChevronDown, Clock, FlaskConical, Flower2, Gamepad2, GraduationCap, Moon, PartyPopper, Plane, Smile, Sparkles, Star } from 'lucide-react';
-import { HER_PHOTOS, PERSON } from '../data/content';
+import { DAILY_LINES, HER_PHOTOS, PERSON, SPECIAL_DAYS } from '../data/content';
 import { DAY, isBirthdayNow, isSameMonthDay, nextOccurrence, ordinal, pad } from '../lib/utils';
+import { Sun, Sunrise, Sunset } from 'lucide-react';
 import { useNow } from '../hooks';
+import DayNote from './DayNote';
 
 const stagger = { show: { transition: { staggerChildren: 0.12, delayChildren: 0.2 } } };
 const TAG_ICONS = { elegant: Flower2, smile: Smile, science: FlaskConical, night: Moon, pro: Briefcase, fun: Gamepad2 };
-const SLIDE_MS = 4500;
+const SLIDE_MS = 2600;
 
 /** Auto-playing, swipeable portrait stage: arched main frame with the neighbours fanned behind it. */
 function PortraitStage({ started, isBday, turning, photoY, photoScale }) {
@@ -37,7 +39,7 @@ function PortraitStage({ started, isBday, turning, photoY, photoScale }) {
     <motion.div className="hero-stage" variants={item}>
       <div className="stage-bg">
         <AnimatePresence initial={false}>
-          <motion.img key={idx} src={cur.src} alt="" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.2 }} />
+          <motion.img key={idx} src={cur.src} alt="" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.7 }} />
         </AnimatePresence>
       </div>
 
@@ -79,7 +81,7 @@ function PortraitStage({ started, isBday, turning, photoY, photoScale }) {
                 initial={{ opacity: 0, scale: 1.15 }}
                 animate={{ opacity: 1, scale: 1.02 }}
                 exit={{ opacity: 0 }}
-                transition={{ opacity: { duration: 1 }, scale: { duration: SLIDE_MS / 1000 + 1.5, ease: 'linear' } }}
+                transition={{ opacity: { duration: 0.6 }, scale: { duration: SLIDE_MS / 1000 + 1.5, ease: 'linear' } }}
               />
             </AnimatePresence>
             <div className="frame-shade" />
@@ -107,6 +109,29 @@ function PortraitStage({ started, isBday, turning, photoY, photoScale }) {
   );
 }
 
+/** "Good morning, Aashu · Happy Saturday, 26 December 2026", plus a line for today and the birthday countdown. */
+function Greeting({ now, daysLeft, turning, isBday }) {
+  const h = now.getHours();
+  const [hello, Icon] = h < 4 ? ['Up late', Moon] : h < 12 ? ['Good morning', Sunrise] : h < 17 ? ['Good afternoon', Sun] : h < 21 ? ['Good evening', Sunset] : ['Good night', Moon];
+  const weekday = now.toLocaleDateString('en-GB', { weekday: 'long' });
+  const date = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const mmdd = `${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const doy = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / DAY);
+  const line = SPECIAL_DAYS[mmdd] || DAILY_LINES[(doy + now.getFullYear()) % DAILY_LINES.length];
+  const left = isBday ? 'It is your birthday today!'
+    : daysLeft === 1 ? `Tomorrow you turn ${turning}!`
+    : `${daysLeft} days to your ${ordinal(turning)} birthday`;
+  return (
+    <motion.div className="greet" variants={item}>
+      <div className="greet-top"><Icon size={16} /><b>{hello}, {PERSON.nickname}</b></div>
+      <p className="greet-date">Happy {weekday}, {date}</p>
+      <p className="greet-line">{line}</p>
+      <span className="greet-left"><Cake size={13} />{left}</span>
+      <DayNote />
+    </motion.div>
+  );
+}
+
 const item = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.2, 0.7, 0.2, 1] } } };
 
 export default function Hero({ started }) {
@@ -127,6 +152,9 @@ export default function Hero({ started }) {
   const daysInto = Math.floor((now - thisBday) / DAY);
   const afterGlow = !isBday && daysInto >= 1 && daysInto <= 30;
   const age = now.getFullYear() - birth.getFullYear() - (now < thisBday ? 1 : 0);
+  const daysLeft = Math.ceil((next - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / DAY);
+  // Birthday season: a month before to a month after. The rest of the year the hero says hello instead.
+  const season = isBday || afterGlow || daysLeft <= 31;
   const cd = [
     [Math.floor(diff / DAY), 'Days'],
     [Math.floor(diff / 36e5) % 24, 'Hours'],
@@ -137,15 +165,19 @@ export default function Hero({ started }) {
   return (
     <section id="home" className="section hero" ref={ref}>
       <motion.div className="hero-inner" variants={stagger} initial="hidden" animate={started ? 'show' : 'hidden'} style={{ opacity: fade }}>
+        <Greeting now={now} daysLeft={daysLeft} turning={turning} isBday={isBday} />
+
         <PortraitStage started={started} isBday={isBday} turning={turning} photoY={photoY} photoScale={photoScale} />
 
-        <motion.span className="eyebrow" variants={item}>1st January</motion.span>
+        <motion.span className="eyebrow" variants={item}>{season ? '1st January' : `${ordinal(age)} year and counting`}</motion.span>
         <motion.h1 variants={item}>
-          <span className="script">Happy Birthday</span>
+          <span className="script">{season ? 'Happy Birthday' : 'Hello again'}</span>
           <span className="name">{PERSON.fullName}</span>
         </motion.h1>
         <motion.p className="lead" variants={item}>
-          To one of the brightest, kindest and most determined people I know. Today is all about celebrating you.
+          {season
+            ? 'To one of the most talented, confident and sharp people I know. A great decision maker, my best advisor, and the owner of a memory that never misses a thing.'
+            : 'Talented, confident, sharp, and still my best advisor. Whenever you open this page, it will be here, cheering for you.'}
         </motion.p>
 
         {isBday ? (

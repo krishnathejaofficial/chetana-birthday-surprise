@@ -21,12 +21,12 @@ export const ELEMENTS = [
  * numbers if you have them (papers read, experiments run, etc.).
  */
 export const WRAPPED = [
-  { kicker: 'Your year, wrapped', big: '22 → 23', text: 'A look back at the year you just levelled up through.', photo: '/images/her-01.jpg', hue: 340 },
+  { kicker: 'Your year, wrapped', big: '{prev} → {age}', text: 'A look back at the year you just levelled up through.', photo: '/images/her-01.jpg', hue: 340 },
   { kicker: 'Chapter of the year', big: 'Year 5', text: 'Integrated M.Sc Biotechnology at VIT Vellore. The final stretch of a five-year journey.', photo: '/images/her-03.jpg', hue: 300 },
   { kicker: 'Biggest move', big: 'CSIR', text: 'A one-year research project at CSIR, Hyderabad. Real lab, real research, real scientist.', photo: '/images/her-05.jpg', hue: 200 },
   { kicker: 'Top skill unlocked', big: 'Patience', text: 'Experiments that fail, protocols that change, results that take weeks. You kept going.', photo: '/images/her-02.jpg', hue: 30 },
   { kicker: 'Coming next', big: 'PhD', text: 'Abroad. The US is top of the list, and the rest of the world is on the shortlist.', photo: '/images/her-04.jpg', hue: 260 },
-  { kicker: 'Level unlocked', big: '23', text: 'New year, new lab coat energy. Happy birthday, Aashu!', photo: '/images/her-06.jpg', hue: 350 }
+  { kicker: 'Level unlocked', big: '{age}', text: 'New year, new lab coat energy. Happy birthday, Aashu!', photo: '/images/her-06.jpg', hue: 350 }
 ];
 
 /** Origin: Hyderabad (RGIA). Coordinates are the airports. */
@@ -45,7 +45,7 @@ export const DESTINATIONS = [
 /** Hidden words on the microscope slide. x / y are percentages of the slide. */
 export const SPECIMENS = [
   { word: 'Brilliant', x: 22, y: 26 },
-  { word: 'Kind', x: 74, y: 20 },
+  { word: 'Sharp', x: 74, y: 20 },
   { word: 'Fearless', x: 64, y: 58 },
   { word: 'Curious', x: 24, y: 70 },
   { word: 'Dr. Aashu', x: 48, y: 42 },
@@ -65,24 +65,24 @@ export const PETRI_WISHES = [
   'May you never lose the curiosity that got you here.',
   'May Hyderabad give you great research, great food and great people.',
   'May you take breaks without feeling guilty about them.',
-  'May 23 be the year everything you have been working for starts to click.'
+  'May {age} be the year everything you have been working for starts to click.'
 ];
 
 /** Lab notebook entry. */
 export const NOTEBOOK = {
-  title: 'Experiment: Year 23',
-  date: '01 / 01 / 2027',
+  title: 'Experiment: Year {age}',
+  date: '01 / 01 / {year}',
   researcher: 'Chetana Aashrita',
   location: 'VIT Vellore × CSIR Hyderabad',
   rows: [
-    ['Aim', 'To observe what happens when a brilliant biotech student turns 23.'],
+    ['Aim', 'To observe what happens when a brilliant biotech student turns {age}.'],
     ['Hypothesis', 'This will be her best year yet.'],
     ['Materials', 'Curiosity (unlimited), coffee (a lot), late nights, 1 dream of a PhD abroad, friends who believe in her.'],
     ['Procedure', '1. Finish the M.Sc strong.  2. Rock the CSIR project.  3. Apply for that PhD.  4. Repeat step 3 until the admit arrives.'],
-    ['Observations', 'Subject is kind, hardworking and slightly unstoppable. Lights up every lab she walks into.'],
+    ['Observations', 'Subject is talented, confident and sharp, with a memory that never misses a detail. Lights up every lab she walks into.'],
     ['Conclusion', 'Hypothesis confirmed. Results are reproducible every single year.']
   ],
-  stamp: ['Experiment: Year 23', 'Result: Success']
+  stamp: ['Experiment: Year {age}', 'Result: Success']
 };
 
 export const CERTIFICATE = {
@@ -91,10 +91,10 @@ export const CERTIFICATE = {
   name: 'Dr. Chetana Aashrita',
   title: 'Future scientist',
   body: [
-    'for outstanding curiosity, relentless hard work and a heart that is kind to everyone,',
+    'for outstanding talent, sharp thinking, confident decisions and a memory that never forgets,',
     'and in recognition of a PhD that is not a question of if, but when.'
   ],
-  issued: 'Issued on her 23rd birthday · 1 January 2027',
+  issued: 'Issued on her {ageth} birthday · 1 January {year}',
   signed: 'Krishna Teja',
   signedRole: 'Friend & lifelong cheerleader'
 };

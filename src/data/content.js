@@ -4,7 +4,7 @@
  */
 
 export const PERSON = {
-  friendsYears: 3.5, // friends for about 3.5 years (as of Dec 2026)
+  friendsSince: new Date(2023, 5, 1), // friends since about mid-2023 (3.5 years as of Dec 2026)
   fullName: 'Chetana Aashrita',
   nickname: 'Aashu',
   from: 'Krishna Teja',
@@ -34,11 +34,11 @@ export const HERO_PHOTO = '/images/her-01.jpg';
 
 /** Her solo portraits, shown on the opening screen and the hero slideshow. `pos` = focal point. */
 export const HER_PHOTOS = [
+  { src: '/images/her-02.jpg', caption: 'That smile', tag: 'smile', pos: '50% 40%' },
   { src: '/images/her-01.jpg', caption: 'Grace in blue', tag: 'elegant', pos: '50% 22%' },
-  { src: '/images/her-02.jpg', caption: 'That smile', tag: 'smile', pos: '50% 42%' },
-  { src: '/images/her-03.jpg', caption: 'Future scientist', tag: 'science', pos: '50% 58%' },
   { src: '/images/her-04.jpg', caption: 'Moonlit & magical', tag: 'night', pos: '46% 42%' },
   { src: '/images/her-05.jpg', caption: 'Boss lady energy', tag: 'pro', pos: '48% 42%' },
+  { src: '/images/her-03.jpg', caption: 'Future scientist', tag: 'science', pos: '50% 58%' },
   { src: '/images/her-06.jpg', caption: 'Fearless & fun', tag: 'fun', pos: '42% 50%' }
 ];
 
@@ -93,7 +93,7 @@ export const REASONS = [
   'You are naturally graceful in both behavior and thought.',
   'Your presence brings stability rather than chaos.',
   'You respect boundaries and expect the same maturity in return.',
-  'You balance kindness with firmness when required.',
+  'You make good decisions, calmly and quickly, even when it is hard.',
   'You are not just brilliant. You are genuinely admirable as a person.'
 ];
 
@@ -203,18 +203,20 @@ export const GIFT = {
 };
 
 export const SCRATCH = {
-  title: 'Your one-call support team',
-  message: 'Whatever you need, whenever you need it, I am one message away. Think of me as a whole support team packed into one friend:',
-  skills: [
-    ['Biotech', 'Talking through your science, your SOP and your research story'],
-    ['Software development', 'Websites, code, data scripts, tools like this one'],
-    ['Marketing', 'Your LinkedIn, research profile and personal brand'],
-    ['Sales', 'Pitching yourself in interviews and presentations'],
-    ['Business development', 'Networking, emailing professors, negotiating offers'],
-    ['Graphic design', 'Posters, slides and figures for your papers'],
-    ['Event management', 'Conferences, convocation, even planning the big move abroad']
+  title: 'Whenever you need me',
+  message: 'You do not have to carry everything alone, Aashu. Big or small, at 3 pm or at 3 am, I am one message away. Here is my promise:',
+  // [when..., I will...]. Each promise quietly uses one thing I am good at.
+  promises: [
+    ['When the day feels too heavy', 'Call me. I will just listen. No advice unless you ask for it.'],
+    ['When your science stops making sense', 'We will talk it through, biotech to biotech, until it clicks again.'],
+    ['When the tech fights back', 'Laptop, code, a website, a tool. Send it to me and breathe. I will fix it.'],
+    ['When you need the world to see you', 'Your posters, slides and profile, made beautiful, so everyone sees what I see.'],
+    ['When you have to pitch your dream', 'Interviews, professor emails, scholarships. We will rehearse until you are unshakable.'],
+    ['When the big days arrive', 'Convocation, conferences, the move abroad. I will plan it so you only have to show up and shine.'],
+    ['When you doubt yourself', 'I will remind you who you are. Talented, confident, sharp. Always.']
   ],
-  footer: 'Valid forever. No questions asked.'
+  footer: 'No appointments. No expiry. No questions asked.',
+  sign: 'Always in your corner, Krishna'
 };
 
 // icon names map to lucide icons in OpenWhen.jsx
@@ -288,3 +290,38 @@ export const RADHA_KRISHNA = {
  * { from: 'Priya', relation: 'Friend from VIT', text: 'Happy birthday! ...' }
  */
 export const WISHES = [];
+
+/* ---------------------------------------------------------------------------
+ * EVERY DAY, EVERY YEAR: the greeting card at the top of the main page.
+ * ------------------------------------------------------------------------- */
+
+/** One line per day, picked by the date, so it changes daily and repeats each year. */
+export const DAILY_LINES = [
+  'Go be brilliant today. You always are.',
+  'Your mind is sharp, your heart is steady. Trust both today.',
+  'Small steps today, big science tomorrow.',
+  'Whatever today brings, you have handled harder and won.',
+  'Remember to drink water and to be proud of yourself.',
+  'Confident looks good on you. Wear it all day.',
+  'The world needs your curiosity. Go use it.',
+  'You make good decisions. Make one for yourself today.',
+  'Your memory is legendary. Remember how capable you are.',
+  'One focused hour can change a whole week. You have got this.',
+  'Not every experiment works. Every scientist keeps going anyway.',
+  'Be gentle with yourself today. You are doing great.',
+  'Someday a lab will be lucky to have you. Maybe it already is.',
+  'Today is a good day to start something you will be proud of.'
+];
+
+/** Special days. Key is MM-DD. These repeat every year. */
+export const SPECIAL_DAYS = {
+  '01-01': 'Happy birthday and happy new year! The best day of the year belongs to you.',
+  '01-14': 'Happy Sankranti! Kites, sweets and sunshine for you today.',
+  '02-11': 'Happy International Day of Women and Girls in Science. That is you, Dr. Aashu!',
+  '03-08': 'Happy Women’s Day to one of the strongest women I know.',
+  '04-25': 'Happy DNA Day! Fitting for someone with brilliance in her genes.',
+  '09-05': 'Happy Teachers’ Day. You have taught me more than you know.',
+  '10-16': 'Happy World Food Day. Eat something delicious, you deserve it.',
+  '12-25': 'Merry Christmas! Hope your day is warm and full of cake.',
+  '12-31': 'Last day of the year, and tomorrow is your birthday. The best is coming!'
+};

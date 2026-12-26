@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Cake, House, Images, FlaskConical, LockKeyhole, Music, Pause, Sparkles } from 'lucide-react';
 import { FLOATING_NOTES, MUSIC, PERSON } from '../data/content';
 import { useActiveSection } from '../hooks';
+import { yearsBetween } from '../lib/utils';
 
 export function TopBar({ playing, onToggle }) {
   const [solid, setSolid] = useState(false);
@@ -27,7 +28,7 @@ export function TopBar({ playing, onToggle }) {
 const TABS = [
   { id: 'home', label: 'Home', icon: House, sections: ['home', 'age', 'wrapped', 'strengths'] },
   { id: 'memories', label: 'Photos', icon: Images, sections: ['memories', 'admire', 'chemistry', 'notes', 'match'] },
-  { id: 'wish', label: 'Celebrate', icon: Cake, center: true, sections: ['wish', 'scratch', 'openwhen', 'gift', 'coupons', 'wishes'] },
+  { id: 'wish', label: 'Celebrate', icon: Cake, center: true, sections: ['wish', 'scratch', 'chat', 'openwhen', 'gift', 'coupons', 'wishes'] },
   { id: 'lab', label: 'Lab', icon: FlaskConical, sections: ['lab', 'microscope', 'petri', 'certificate', 'flight', 'corner'] },
   { id: 'vault', label: 'Memories', icon: LockKeyhole, sections: [], action: true }
 ];
@@ -76,7 +77,7 @@ export function Footer() {
   return (
     <footer className="footer">
       <span className="script">Happy Birthday, {PERSON.nickname}</span>
-      <p>{PERSON.friendsYears} years of friendship and counting. From a friend who will always cheer for you, {PERSON.from.split(' ')[0]} <Sparkles size={13} className="inline-heart" /></p>
+      <p>{yearsBetween(PERSON.friendsSince)} years of friendship and counting. From a friend who will always cheer for you, {PERSON.from.split(' ')[0]} <Sparkles size={13} className="inline-heart" /></p>
       <small>Tap anywhere on empty space for a little magic</small>
     </footer>
   );

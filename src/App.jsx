@@ -33,6 +33,9 @@ import Certificate from './components/Certificate';
 import MemoryMatch from './components/MemoryMatch';
 import Strengths from './components/Strengths';
 import Wishes from './components/Wishes';
+import { ChatProvider } from './components/chat/store';
+import ChatEntry from './components/chat/ChatEntry';
+import Chat from './components/chat/Chat';
 
 export default function App() {
   const audio = useRef(null);
@@ -78,7 +81,7 @@ export default function App() {
   }, [toast]);
 
   return (
-    <>
+    <ChatProvider>
       <Ambient />
       <TapHearts />
       <audio ref={audio} src={MUSIC.src} loop preload="auto" />
@@ -102,6 +105,7 @@ export default function App() {
           <Helix />
           <Cake />
           <ScratchCard />
+          <ChatEntry />
           <OpenWhen />
           <Gift />
           <Coupons />
@@ -126,6 +130,7 @@ export default function App() {
       <BirthdayMoment ready={started} />
       <MemoryGate open={gate} onClose={closeGate} onEnter={enterMemories} />
       <ToolSheet tool={tool} onClose={() => setTool(null)} />
-    </>
+      <Chat />
+    </ChatProvider>
   );
 }

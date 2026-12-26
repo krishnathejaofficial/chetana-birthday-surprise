@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Award, Download, Printer, Share2 } from 'lucide-react';
 import { CERTIFICATE as C } from '../data/science';
 import { useToast } from './Toast';
+import { PERSON } from '../data/content';
+import { celebration, fillAge } from '../lib/utils';
 import { isIOS, printNode } from '../lib/print';
 import { Reveal, Section, SectionHead } from './ui';
 
@@ -17,6 +19,7 @@ async function draw(canvas) {
       document.fonts.load('700 40px Caveat')
     ]);
   } catch { /* fall back to system fonts */ }
+  const cel = celebration(PERSON.birthDate);
   const x = canvas.getContext('2d');
   canvas.width = CW; canvas.height = CH;
 
@@ -72,17 +75,17 @@ async function draw(canvas) {
   for (let i = 0; i < 48; i++) { const a = (i / 48) * Math.PI * 2, r = i % 2 ? 96 : 108; x.lineTo(sx + Math.cos(a) * r, sy + Math.sin(a) * r); }
   x.closePath(); x.fill();
   x.strokeStyle = '#f6d7a8'; x.lineWidth = 3; x.beginPath(); x.arc(sx, sy, 78, 0, Math.PI * 2); x.stroke();
-  center('23', sy + 24, '800 66px Manrope, sans-serif', '#fff4f7');
+  center(String(cel.age), sy + 24, '800 66px Manrope, sans-serif', '#fff4f7');
 
   // Signature and date
   x.textAlign = 'center';
   x.font = '700 64px Caveat, cursive'; x.fillStyle = '#3a1220'; x.fillText(C.signed, 500, 1150);
   x.strokeStyle = '#6d4452'; x.lineWidth = 2; x.beginPath(); x.moveTo(300, 1175); x.lineTo(700, 1175); x.stroke();
   x.font = '600 26px Manrope, sans-serif'; x.fillStyle = '#6d4452'; x.fillText(C.signedRole, 500, 1215);
-  x.font = '700 50px Caveat, cursive'; x.fillStyle = '#3a1220'; x.fillText('01 January 2027', CW - 500, 1150);
+  x.font = '700 50px Caveat, cursive'; x.fillStyle = '#3a1220'; x.fillText(`01 January ${cel.year}`, CW - 500, 1150);
   x.beginPath(); x.moveTo(CW - 700, 1175); x.lineTo(CW - 300, 1175); x.stroke();
   x.font = '600 26px Manrope, sans-serif'; x.fillStyle = '#6d4452'; x.fillText('Date of issue', CW - 500, 1215);
-  center(C.issued, 1300, '600 24px Manrope, sans-serif', '#8a6270');
+  center(fillAge(C.issued, cel), 1300, '600 24px Manrope, sans-serif', '#8a6270');
 }
 
 export default function Certificate() {

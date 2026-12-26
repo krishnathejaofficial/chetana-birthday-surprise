@@ -3,7 +3,10 @@ import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Pause, Play, Sparkles, X } from 'lucide-react';
 import { WRAPPED } from '../data/science';
-import { bigBurst } from '../lib/utils';
+import { bigBurst, fillAge } from '../lib/utils';
+
+// The slides describe her 2026, so this stays a 22 → 23 keepsake in every later year.
+const KEEPSAKE = { age: 23, ageth: '23rd', prev: 22, year: 2027 };
 import { useScrollLock } from '../hooks';
 import { Reveal, Section, SectionHead } from './ui';
 
@@ -67,7 +70,7 @@ function Story({ onClose }) {
         <motion.div key={i} className="wr-slide" initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.45 }}>
           <div className="wr-photo"><img src={s.photo} alt="" /></div>
           <motion.small className="wr-kicker" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.15 }}>{s.kicker}</motion.small>
-          <motion.b className="wr-big" initial={{ y: 40, opacity: 0, scale: 0.8 }} animate={{ y: 0, opacity: 1, scale: 1 }} transition={{ delay: 0.3, type: 'spring', stiffness: 160, damping: 14 }}>{s.big}</motion.b>
+          <motion.b className="wr-big" initial={{ y: 40, opacity: 0, scale: 0.8 }} animate={{ y: 0, opacity: 1, scale: 1 }} transition={{ delay: 0.3, type: 'spring', stiffness: 160, damping: 14 }}>{fillAge(s.big, KEEPSAKE)}</motion.b>
           <motion.p className="wr-text" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.5 }}>{s.text}</motion.p>
         </motion.div>
       </AnimatePresence>
@@ -78,19 +81,20 @@ function Story({ onClose }) {
 }
 
 export default function Wrapped() {
+  const c = KEEPSAKE;
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   return (
     <Section id="wrapped">
-      <SectionHead eyebrow="Year in review" title="Your *22 → 23* Wrapped" sub="Six slides about the year you just had. Tap the sides to move between them." />
+      <SectionHead eyebrow="Year in review" title={`Your *${c.prev} → ${c.age}* Wrapped`} sub="Six slides about the year you just had. Tap the sides to move between them." />
       <Reveal>
         <button className="wr-card" onClick={() => setOpen(true)}>
           <div className="wr-card-stack">
             {WRAPPED.slice(0, 3).map((s, k) => <img key={k} src={s.photo} alt="" style={{ '--k': k }} />)}
           </div>
           <div className="wr-card-text">
-            <small>2026 · Aashu edition</small>
-            <b>22 → 23</b>
+            <small>{c.year - 1} · Aashu edition</small>
+            <b>{c.prev} → {c.age}</b>
             <span className="btn primary sm"><Play size={15} /> Play your Wrapped</span>
           </div>
         </button>

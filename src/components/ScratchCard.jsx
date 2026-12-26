@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { RotateCcw, Sparkles, Ticket } from 'lucide-react';
+import { HeartHandshake, RotateCcw, Sparkles } from 'lucide-react';
 import { SCRATCH } from '../data/content';
 import { burst, vibrate } from '../lib/utils';
 import { Reveal, Section, SectionHead } from './ui';
@@ -82,14 +82,20 @@ export function ScratchPanel({ children, className = '', label = 'S C R A T C H 
 export default function ScratchCard() {
   return (
     <Section id="scratch">
-      <SectionHead eyebrow="A hidden surprise" title="Scratch to *reveal*" sub="Something is hiding under the gold." />
+      <SectionHead eyebrow="A hidden promise" title="Scratch to *reveal*" sub="Something is hiding under the gold. Keep it for the hard days." />
       <ScratchPanel className="tall">
-        <Ticket size={26} className="gold" />
+        <HeartHandshake size={28} className="gold" />
         <h3>{SCRATCH.title}</h3>
-        <p>{SCRATCH.message}</p>
-        <ul className="support-list">
-          {SCRATCH.skills.map(([k, v]) => <li key={k}><b>{k}</b><span>{v}</span></li>)}
-        </ul>
+        <p className="promise-intro">{SCRATCH.message}</p>
+        <ol className="promise-list">
+          {SCRATCH.promises.map(([when, will], i) => (
+            <motion.li key={when} initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }}>
+              <span className="pl-when">{when}</span>
+              <span className="pl-will">{will}</span>
+            </motion.li>
+          ))}
+        </ol>
+        <p className="promise-sign">{SCRATCH.sign}</p>
         <small><Sparkles size={12} />{SCRATCH.footer}</small>
       </ScratchPanel>
     </Section>
