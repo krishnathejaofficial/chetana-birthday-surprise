@@ -52,7 +52,7 @@ export default function Petri() {
               aria-label={`Colony ${i + 1}`}
             />
           ))}
-          <span className="petri-label">Aashu · 01/01 · 37°C</span>
+          <span className="petri-label">Chetana · 01/01 · 37°C</span>
         </div>
         <p className="petri-count"><FlaskConical size={15} />{seen.length}/{PETRI_WISHES.length} colonies studied</p>
       </div>

@@ -53,7 +53,7 @@ export default function Wishes() {
       {backend && (
         <div className="wish-add">
           {!form ? (
-            <button className="btn ghost block" onClick={() => setForm(true)}><PenLine size={17} />Leave a wish for Aashu</button>
+            <button className="btn ghost block" onClick={() => setForm(true)}><PenLine size={17} />Leave a wish for Chetana</button>
           ) : (
             <AnimatePresence>
               <motion.form className="card wish-form" onSubmit={submit} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>

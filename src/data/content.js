@@ -6,7 +6,8 @@
 export const PERSON = {
   friendsSince: new Date(2023, 5, 1), // friends since about mid-2023 (3.5 years as of Dec 2026)
   fullName: 'Chetana Aashrita',
-  nickname: 'Aashu',
+  nickname: 'Chetana',
+  oldNickname: 'Aashu', // what I used to call her; shown once, crossed out, on the opening screen
   from: 'Krishna Teja',
   fromFull: 'G. KRISHNA TEJA REDDY',
   monogram: ['C', 'K'],
@@ -158,6 +159,8 @@ export const TIPS = [
 export const LETTER = {
   passwords: ['24september2025', 'baby', 'chetana', 'aasritha', 'aashrita', 'bangaram', 'aashu', 'birthday'],
   hint: 'Hint: How I call you?',
+  date: '1 January 2026',
+  dateNote: 'Written for your 22nd birthday',
   greeting: 'My dear Chetana Aashrita,',
   paragraphs: [
     'This letter is not written to impress, but to be honest. I respect the way you think, the discipline you carry, and the responsibility you take for your own growth.',
@@ -191,7 +194,7 @@ export const FRIEND_NOTES = [
   'Your future self is already thanking you for today’s effort.',
   'Some people chase goals. You build roads to them.',
   'Never let anyone make you feel small. You are going somewhere big.',
-  'Happy birthday to the future Dr. Aashu. Keep going.'
+  'Happy birthday to the future Dr. Chetana. Keep going.'
 ];
 
 export const GIFT = {
@@ -204,7 +207,7 @@ export const GIFT = {
 
 export const SCRATCH = {
   title: 'Whenever you need me',
-  message: 'You do not have to carry everything alone, Aashu. Big or small, at 3 pm or at 3 am, I am one message away. Here is my promise:',
+  message: 'You do not have to carry everything alone, Chetana. Big or small, at 3 pm or at 3 am, I am one message away. Here is my promise:',
   // [when..., I will...]. Each promise quietly uses one thing I am good at.
   promises: [
     ['When the day feels too heavy', 'Call me. I will just listen. No advice unless you ask for it.'],
@@ -257,21 +260,13 @@ export const COUPONS = [
   { title: 'Deadline buddy', note: 'Reminders and a calm checklist.' }
 ];
 
-/** Memories only: "Dreams for our forever". */
-export const DREAMS = [
-  { icon: 'plane', title: 'See the world', text: 'New cities, long drives, endless sunsets.' },
-  { icon: 'home', title: 'Build a home', text: 'Warm, calm, and completely ours.' },
-  { icon: 'sprout', title: 'Grow together', text: 'In careers, in character, in love.' },
-  { icon: 'infinity', title: 'Grow old together', text: 'Side by side, always.' }
-];
-
 export const WISH_MESSAGE =
-  'May this year bring you clarity in every decision, success in every exam, breakthroughs in your research, and that PhD offer from abroad. Happy birthday, Aashu!';
+  'May this year bring you clarity in every decision, success in every exam, breakthroughs in your research, and that PhD offer from abroad. Happy birthday, Chetana!';
 
 /* Memories only: Radha Krishna letter, shown under a scratch card. */
 export const RADHA_KRISHNA = {
   title: 'Like Radha and Krishna',
-  greeting: 'Dear Aashu,',
+  greeting: 'Dear Chetana,',
   paras: [
     'There is a story we both grew up with. Radha and Krishna loved each other more deeply than any story can hold. And yet, when Krishna left Vrindavan, they never married.',
     'It is said that Krishna told her: you will be everywhere, Radha. In my flute, in my breath, in every place I go. She was in his heart, just not in his fate.',
@@ -317,7 +312,7 @@ export const DAILY_LINES = [
 export const SPECIAL_DAYS = {
   '01-01': 'Happy birthday and happy new year! The best day of the year belongs to you.',
   '01-14': 'Happy Sankranti! Kites, sweets and sunshine for you today.',
-  '02-11': 'Happy International Day of Women and Girls in Science. That is you, Dr. Aashu!',
+  '02-11': 'Happy International Day of Women and Girls in Science. That is you, Dr. Chetana!',
   '03-08': 'Happy Women’s Day to one of the strongest women I know.',
   '04-25': 'Happy DNA Day! Fitting for someone with brilliance in her genes.',
   '09-05': 'Happy Teachers’ Day. You have taught me more than you know.',

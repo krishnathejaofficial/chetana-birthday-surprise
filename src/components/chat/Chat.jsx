@@ -12,6 +12,8 @@ import { useScrollLock } from '../../hooks';
 import { vibrate } from '../../lib/utils';
 import { useToast } from '../Toast';
 
+/** Her chat id stays 'Aashu' so saved messages keep working; she is shown as Chetana. */
+const nameOf = u => (u === 'Aashu' ? 'Chetana' : u);
 const REACTIONS = ['❤️', '😂', '😮', '🥹', '🙏', '👍', '🔥', '🎉'];
 const time = ts => new Date(ts).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
 const dayLabel = ts => {
@@ -107,7 +109,7 @@ function Bubble({ m, mine, reply, status, me, hl, flash, onMenu, onReply, onReac
       >
         {reply && (
           <button className="cm-quote" onClick={e => { e.stopPropagation(); onJump(reply.id); }}>
-            <b>{reply.from === me ? 'You' : reply.from}</b>
+            <b>{reply.from === me ? 'You' : nameOf(reply.from)}</b>
             <span>{reply.deleted ? 'Deleted message' : reply.type === 'image' ? 'Photo' : reply.type === 'audio' ? 'Voice note' : reply.text}</span>
           </button>
         )}
@@ -129,7 +131,7 @@ function Bubble({ m, mine, reply, status, me, hl, flash, onMenu, onReply, onReac
       </motion.div>
       {reacts.length > 0 && (
         <button className="cm-reacts" onClick={() => onMenu(m)}>
-          {reacts.map(([u, e]) => <span key={u} title={u}>{e}</span>)}
+          {reacts.map(([u, e]) => <span key={u} title={nameOf(u)}>{e}</span>)}
           {reacts.length > 1 && <small>{reacts.length}</small>}
         </button>
       )}
@@ -195,7 +197,7 @@ function Sheet({ m, mine, me, status, pinned, onClose, actions }) {
             {m.sendAt > 0 && <p><b>Scheduled for</b>{new Date(m.sendAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</p>}
             {m.editedAt > 0 && <p><b>Edited</b>{new Date(m.editedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</p>}
             {mine && <p><b>Status</b>{status.lastRead >= m.created ? 'Read' : status.lastSeen >= m.created ? 'Delivered' : 'Sent'}</p>}
-            {Object.entries(m.reactions || {}).map(([u, e]) => <p key={u}><b>{u === me ? 'You' : u}</b>{e}</p>)}
+            {Object.entries(m.reactions || {}).map(([u, e]) => <p key={u}><b>{u === me ? 'You' : nameOf(u)}</b>{e}</p>)}
           </div>
         ) : (
           <div className="cm-actions">
@@ -336,7 +338,7 @@ function ChatRoom() {
             <button className="cm-ic" onClick={() => (starred ? setStarred(false) : c.setOpen(false))} aria-label="Back"><ChevronLeft size={26} /></button>
             <div className={`cm-avatar ${other === 'Aashu' ? 'her' : ''}`}>{other === 'Aashu' ? <img src="/icons/icon-192.png" alt="" /> : 'K'}</div>
             <div className="cm-who">
-              <b>{starred ? 'Starred messages' : other}</b>
+              <b>{starred ? 'Starred messages' : nameOf(other)}</b>
               <span className={typing ? 'typing' : presence === 'online' ? 'on' : ''}>{starred ? `${shown.length} saved` : c.conn === 'offline' ? 'connecting…' : presence || 'tap and hold a message for options'}</span>
             </div>
             <button className="cm-ic" onClick={() => setSearch('')} aria-label="Search"><Search size={20} /></button>
@@ -398,7 +400,7 @@ function ChatRoom() {
           {(reply || editing) && (
             <div className="cm-ctx">
               {editing ? <Pencil size={15} /> : <CornerUpLeft size={15} />}
-              <div><b>{editing ? 'Edit message' : `Replying to ${reply.from === me ? 'yourself' : reply.from}`}</b><span>{(editing || reply).type === 'image' ? 'Photo' : (editing || reply).type === 'audio' ? 'Voice note' : (editing || reply).text}</span></div>
+              <div><b>{editing ? 'Edit message' : `Replying to ${reply.from === me ? 'yourself' : nameOf(reply.from)}`}</b><span>{(editing || reply).type === 'image' ? 'Photo' : (editing || reply).type === 'audio' ? 'Voice note' : (editing || reply).text}</span></div>
               <button className="cm-ic" onClick={() => { setReply(null); if (editing) { setEditing(null); setText(''); } }} aria-label="Cancel"><X size={18} /></button>
             </div>
           )}

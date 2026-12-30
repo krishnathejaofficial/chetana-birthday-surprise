@@ -58,11 +58,11 @@ export default function Backup() {
   const backup = async () => {
     const stamp = new Date().toISOString().slice(0, 10);
     const json = JSON.stringify({ app: APP, version: 1, created: new Date().toISOString(), data: snapshot() }, null, 1);
-    const name = `aashu-backup-${stamp}.json`;
+    const name = `chetana-backup-${stamp}.json`;
     const f = new File([json], name, { type: 'application/json' });
     try {
       if (isIOS() && navigator.canShare?.({ files: [f] })) {
-        await navigator.share({ files: [f], title: 'Aashu backup' });
+        await navigator.share({ files: [f], title: 'Chetana backup' });
       } else {
         const url = URL.createObjectURL(f);
         const a = document.createElement('a');
@@ -87,7 +87,7 @@ export default function Backup() {
       toast('Restored. Reloading…', HardDriveUpload);
       setTimeout(() => location.reload(), 900);
     } catch {
-      toast('That file is not an Aashu backup', HardDriveUpload);
+      toast('That file is not a backup from this site', HardDriveUpload);
     }
   };
 

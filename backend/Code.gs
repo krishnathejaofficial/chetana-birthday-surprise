@@ -196,7 +196,7 @@ function whoIs(name) {
 /** Sign-in: name + shared password. Each phone stays signed in until it logs out. */
 function enter(b) {
   const user = whoIs(b.name);
-  if (!user) return { ok: false, error: 'name', message: 'This chat is only for Aashu and Krishna. Please type your name.' };
+  if (!user) return { ok: false, error: 'name', message: 'This chat is only for Chetana and Krishna. Please type your name.' };
   if (rateLimited('enter', 40)) return { ok: false, error: 'limit', message: 'Too many tries today. Please try again tomorrow.' };
   if (!same(String(b.password || '').trim().toLowerCase(), chatPassword())) return { ok: false, error: 'wrong', message: 'Wrong password.' };
   return { ok: true, token: newSession(user, b.device), user };
@@ -421,8 +421,8 @@ function notify(user, m) {
     const site = prop('SITE_URL') || '';
     MailApp.sendEmail({
       to,
-      subject: user === HER ? 'Aashu sent you a message' : 'A new message is waiting for you',
-      body: (user === HER ? 'Aashu' : 'Krishna') + ' sent you a message on your little chat.' + (site ? '\n\nOpen it here: ' + site : '')
+      subject: user === HER ? 'Chetana sent you a message' : 'A new message is waiting for you',
+      body: (user === HER ? 'Chetana' : 'Krishna') + ' sent you a message on your little chat.' + (site ? '\n\nOpen it here: ' + site : '')
     });
   } catch (e) { /* email is optional */ }
 }

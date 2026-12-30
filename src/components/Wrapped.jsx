@@ -93,7 +93,7 @@ export default function Wrapped() {
             {WRAPPED.slice(0, 3).map((s, k) => <img key={k} src={s.photo} alt="" style={{ '--k': k }} />)}
           </div>
           <div className="wr-card-text">
-            <small>{c.year - 1} · Aashu edition</small>
+            <small>{c.year - 1} · Chetana edition</small>
             <b>{c.prev} → {c.age}</b>
             <span className="btn primary sm"><Play size={15} /> Play your Wrapped</span>
           </div>

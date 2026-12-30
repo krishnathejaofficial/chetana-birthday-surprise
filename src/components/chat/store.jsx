@@ -89,7 +89,7 @@ export function ChatProvider({ children }) {
         if (fresh.length && loadedRef.current) {
           active.current = Date.now();
           vibrate([15, 40, 15]);
-          if (!openRef.current) toast(`New message from ${res.other === 'Krishna' ? 'Krishna' : 'Aashu'}`, MessageCircleHeart);
+          if (!openRef.current) toast(`New message from ${res.other === 'Krishna' ? 'Krishna' : 'Chetana'}`, MessageCircleHeart);
         }
       }
       setLoaded(true); loadedRef.current = true;

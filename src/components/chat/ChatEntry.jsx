@@ -14,7 +14,7 @@ export default function ChatEntry() {
         <motion.button className="chat-card" whileTap={{ scale: 0.97 }} onClick={() => c.setOpen(true)}>
           <span className="cc-icon"><MessageCircleHeart size={28} />{c.unread > 0 && <b>{c.unread}</b>}</span>
           <span className="cc-txt">
-            <b>{c.sess ? `Chat with ${c.other}` : 'Open our chat'}</b>
+            <b>{c.sess ? `Chat with ${c.other === 'Aashu' ? 'Chetana' : c.other}` : 'Open our chat'}</b>
             <small>{c.sess ? (c.unread ? `${c.unread} new message${c.unread > 1 ? 's' : ''}` : 'Tap to open') : 'Sign in with your name and the password'}</small>
           </span>
           <ShieldCheck size={20} className="gold" />

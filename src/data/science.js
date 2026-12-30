@@ -26,7 +26,7 @@ export const WRAPPED = [
   { kicker: 'Biggest move', big: 'CSIR', text: 'A one-year research project at CSIR, Hyderabad. Real lab, real research, real scientist.', photo: '/images/her-05.jpg', hue: 200 },
   { kicker: 'Top skill unlocked', big: 'Patience', text: 'Experiments that fail, protocols that change, results that take weeks. You kept going.', photo: '/images/her-02.jpg', hue: 30 },
   { kicker: 'Coming next', big: 'PhD', text: 'Abroad. The US is top of the list, and the rest of the world is on the shortlist.', photo: '/images/her-04.jpg', hue: 260 },
-  { kicker: 'Level unlocked', big: '{age}', text: 'New year, new lab coat energy. Happy birthday, Aashu!', photo: '/images/her-06.jpg', hue: 350 }
+  { kicker: 'Level unlocked', big: '{age}', text: 'New year, new lab coat energy. Happy birthday, Chetana!', photo: '/images/her-06.jpg', hue: 350 }
 ];
 
 /** Origin: Hyderabad (RGIA). Coordinates are the airports. */
@@ -48,7 +48,7 @@ export const SPECIMENS = [
   { word: 'Sharp', x: 74, y: 20 },
   { word: 'Fearless', x: 64, y: 58 },
   { word: 'Curious', x: 24, y: 70 },
-  { word: 'Dr. Aashu', x: 48, y: 42 },
+  { word: 'Dr. Chetana', x: 48, y: 42 },
   { word: 'Unstoppable', x: 78, y: 84 }
 ];
 

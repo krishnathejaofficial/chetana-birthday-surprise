@@ -109,7 +109,7 @@ function PortraitStage({ started, isBday, turning, photoY, photoScale }) {
   );
 }
 
-/** "Good morning, Aashu · Happy Saturday, 26 December 2026", plus a line for today and the birthday countdown. */
+/** "Good morning, Chetana · Happy Saturday, 26 December 2026", plus a line for today and the birthday countdown. */
 function Greeting({ now, daysLeft, turning, isBday }) {
   const h = now.getHours();
   const [hello, Icon] = h < 4 ? ['Up late', Moon] : h < 12 ? ['Good morning', Sunrise] : h < 17 ? ['Good afternoon', Sun] : h < 21 ? ['Good evening', Sunset] : ['Good night', Moon];
@@ -122,7 +122,7 @@ function Greeting({ now, daysLeft, turning, isBday }) {
     : daysLeft === 1 ? `Tomorrow you turn ${turning}!`
     : `${daysLeft} days to your ${ordinal(turning)} birthday`;
   return (
-    <motion.div className="greet" variants={item}>
+    <motion.div className="hello-card" variants={item}>
       <div className="greet-top"><Icon size={16} /><b>{hello}, {PERSON.nickname}</b></div>
       <p className="greet-date">Happy {weekday}, {date}</p>
       <p className="greet-line">{line}</p>

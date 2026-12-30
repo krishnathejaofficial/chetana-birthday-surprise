@@ -116,6 +116,7 @@ export default function Intro({ onOpen }) {
                   A little surprise for
                 </motion.span>
                 <motion.h1 className="intro-name" initial={{ opacity: 0, y: 16, filter: 'blur(8px)' }} animate={open ? fadeOut : { opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ delay: 0.7, duration: 1 }}>
+                  <span className="intro-oops"><s>{PERSON.oldNickname}</s><span>… sorry,</span></span>
                   {PERSON.fullName}
                 </motion.h1>
 

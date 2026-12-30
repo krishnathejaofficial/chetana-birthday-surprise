@@ -6,7 +6,6 @@ import UsStory from './UsStory';
 import Journey from './Journey';
 import LoveJar from './LoveJar';
 import SecretLetter from './SecretLetter';
-import Dreams from './Dreams';
 import GiftBox from './GiftBox';
 import RadhaKrishna from './RadhaKrishna';
 import { Divider, Reveal, Section } from './ui';
@@ -104,7 +103,6 @@ export default function Memories({ onExit }) {
       <Divider />
       <SecretLetter />
       <RadhaKrishna />
-      <Dreams />
       <footer className="footer vault-foot">
         <span className="script">Thank you, for everything</span>
         <p>Wishing you a beautiful year ahead.</p>

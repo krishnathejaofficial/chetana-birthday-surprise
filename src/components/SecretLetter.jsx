@@ -53,6 +53,7 @@ export default function SecretLetter() {
             transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
           >
             <div className="stamp"><Heart size={20} fill="currentColor" strokeWidth={0} /></div>
+            {LETTER.date && <div className="letter-date"><small>{LETTER.dateNote}</small>{LETTER.date}</div>}
             <div className="greet">{LETTER.greeting}</div>
             {LETTER.paragraphs.map((t, i) => (
               <motion.p
